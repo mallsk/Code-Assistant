@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "FarmAssist Plus"
+version = "1.0.0"
+id = "artifacts/farm-assist"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20461
+
+[services.development]
+run = "pnpm --filter @workspace/farm-assist run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/farm-assist", "run", "build" ]
+publicDir = "artifacts/farm-assist/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20461"
+BASE_PATH = "/"
